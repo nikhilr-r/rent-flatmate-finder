@@ -10,7 +10,7 @@ import { computeCompatibility } from "./llmScoring.js";
  * invalidateForListing below).
  */
 export async function getOrComputeScore(tenantProfile, listing) {
-  const existing = db
+  const existing = await db
     .prepare(
       `SELECT * FROM compatibility_scores WHERE tenant_profile_id = ? AND listing_id = ?`
     )
@@ -21,7 +21,7 @@ export async function getOrComputeScore(tenantProfile, listing) {
   const result = await computeCompatibility(tenantProfile, listing);
   const id = uuid();
 
-  db.prepare(
+  await db.prepare(
     `INSERT INTO compatibility_scores (id, tenant_profile_id, listing_id, score, explanation, source)
      VALUES (?, ?, ?, ?, ?, ?)`
   ).run(id, tenantProfile.id, listing.id, result.score, result.explanation, result.source);
@@ -29,12 +29,12 @@ export async function getOrComputeScore(tenantProfile, listing) {
   return db.prepare(`SELECT * FROM compatibility_scores WHERE id = ?`).get(id);
 }
 
-export function invalidateForTenant(tenantProfileId) {
-  db.prepare(`DELETE FROM compatibility_scores WHERE tenant_profile_id = ?`).run(
+export async function invalidateForTenant(tenantProfileId) {
+  await db.prepare(`DELETE FROM compatibility_scores WHERE tenant_profile_id = ?`).run(
     tenantProfileId
   );
 }
 
-export function invalidateForListing(listingId) {
-  db.prepare(`DELETE FROM compatibility_scores WHERE listing_id = ?`).run(listingId);
+export async function invalidateForListing(listingId) {
+  await db.prepare(`DELETE FROM compatibility_scores WHERE listing_id = ?`).run(listingId);
 }

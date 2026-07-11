@@ -54,14 +54,14 @@ export async function sendEmail({ toUserId, toAddress, toName, subject, html, ty
     const previewUrl = nodemailer.getTestMessageUrl(info) || null;
     if (previewUrl) console.log(`[email] Preview (${type}): ${previewUrl}`);
 
-    db.prepare(
+    await db.prepare(
       `INSERT INTO email_logs (id, to_user_id, type, subject, preview_url, status) VALUES (?, ?, ?, ?, ?, 'sent')`
     ).run(uuid(), toUserId, type, subject, previewUrl);
 
     return { ok: true, previewUrl };
   } catch (err) {
     console.error(`[email] Failed to send (${type}):`, err.message);
-    db.prepare(
+    await db.prepare(
       `INSERT INTO email_logs (id, to_user_id, type, subject, preview_url, status) VALUES (?, ?, ?, ?, NULL, 'failed')`
     ).run(uuid(), toUserId, type, subject);
     return { ok: false, error: err.message };
