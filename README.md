@@ -292,10 +292,19 @@ below) but **not deployed to a public URL** in this environment. To deploy:
 
 ---
 
-## 8. Default credentials (after `npm run seed`)
+## 8. Admin Credentials
 
-```
-Admin:  admin@rentfinder.local / Admin@123
-```
+### Local Development
+For local testing, running `npm run seed` creates a default admin account:
+- **Email**: `admin@rentfinder.local`
+- **Password**: `Admin@123`
+
+### Production Deployment
+> [!WARNING]
+> Never use the default admin credentials in production.
+
+When deploying, set the following environment variables on your hosting provider (e.g. Render) to configure your secure admin account:
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
 
 Register your own tenant/owner accounts through the UI.

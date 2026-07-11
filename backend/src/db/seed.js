@@ -3,8 +3,8 @@ import { v4 as uuid } from "uuid";
 import bcrypt from "bcryptjs";
 import { db } from "./db.js";
 
-const ADMIN_EMAIL = "admin@rentfinder.local";
-const ADMIN_PASSWORD = "Admin@123";
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@rentfinder.local";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Admin@123";
 
 const existing = db.prepare("SELECT id FROM users WHERE email = ?").get(ADMIN_EMAIL);
 
