@@ -1,0 +1,32 @@
+# Render.com Blueprint - deploy the backend as a Web Service
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: rent-flatmate-finder-api
+    env: node
+    plan: free
+    buildCommand: npm install && npm run seed
+    startCommand: npm start
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://your-frontend.vercel.app
+      - key: DATABASE_FILE
+        value: ./data/app.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        value: "Rent & Flatmate Finder <no-reply@rentfinder.local>"
+      - key: HIGH_MATCH_THRESHOLD
+        value: 80
